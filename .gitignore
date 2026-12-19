@@ -1,3 +1,9 @@
 # Keep local Markdown documentation out of Git
 *.[mM][dD]
 *.[mM][aA][rR][kK][dD][oO][wW][nN]
+
+# Local builds and benchmark output
+/bin/
+/results/
+.DS_Store
+.env
