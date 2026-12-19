@@ -1,5 +1,6 @@
 IMAGE ?= cloud-optimizer-workload:local
 PORT ?= 8080
+export WORKLOAD_SIZE
 
 .PHONY: help doctor test run image container smoke
 
@@ -29,7 +30,7 @@ image:
 	docker build -t $(IMAGE) .
 
 container: image
-	docker run --rm -p 127.0.0.1:$(PORT):8080 $(IMAGE)
+	docker run --rm -e WORKLOAD_SIZE -p 127.0.0.1:$(PORT):8080 $(IMAGE)
 
 smoke:
 	k6 run --no-usage-report -e BASE_URL=http://127.0.0.1:$(PORT) tests/k6/smoke.js
