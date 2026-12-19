@@ -1,0 +1,13 @@
+{
+  "datasetSize": 100000,
+  "expected": [999998,999984,999978,999973,999966,999963,999948,999941,999924,999918],
+  "p95Ms": 200,
+  "maxFailureRate": 0.01,
+  "vus": 80,
+  "profiles": {
+    "pilot": {"rate": 20, "seconds": 15},
+    "warmup": {"rate": 20, "seconds": 10},
+    "steady": {"rate": 20, "seconds": 60},
+    "burst": {"rate": 60, "seconds": 10, "vus": 320}
+  }
+}
